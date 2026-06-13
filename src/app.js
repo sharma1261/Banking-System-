@@ -5,16 +5,24 @@ const cookieParser=require("cookie-parser")
 
 
 const authRouter=require("./routes/auth.route")
+const accountrouter=require("./routes/account.routes") 
 
 
 
 const app=express()
-
+/**
+ * -routes required 
+ */
 app.use(express.json())
 app.use(cookieParser())  // req.body data can not be read directly therefore we use this middleware to read the req.body data 
 
 
+/**
+ * -use routes
+ */
+
 app.use("/api/auth",authRouter)
+app.use("/api/accounts",accountrouter)
 
 
 
